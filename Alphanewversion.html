@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALPHA | پلتفرم آلفا</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg: #080d19;
+    --panel: #111d32;
+    --panel2: #172640;
+    --blue: #3985ff;
+    --cyan: #00e5ff;
+    --text: #f5f8ff;
+    --muted: #9aacc8;
+    --border: #293c5b;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 15% 10%, #12315b 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #25134d 0, transparent 30%),
+        var(--bg);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #080d19ed;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 5%;
+}
+
+.nav {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: var(--cyan);
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+nav button.active,
+nav button:hover {
+    color: white;
+    background: #24416b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 18px 70px;
+}
+
+.page {
+    display: none;
+    animation: appear .35s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(12px)}
+    to {opacity: 1; transform: translateY(0)}
+}
+
+.hero {
+    min-height: 290px;
+    padding: 45px 30px;
+    border: 1px solid #31527c;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #153d70, #171d42 65%, #301b55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 25px 65px #0005;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: "α";
+    position: absolute;
+    left: 30px;
+    top: -50px;
+    font-size: 280px;
+    color: #ffffff0b;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 0 0 15px;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: #c3d6f2;
+    line-height: 2;
+    max-width: 550px;
+}
+
+.primary, .secondary, .danger {
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-weight: bold;
+    margin: 4px;
+}
+
+.primary {
+    background: linear-gradient(120deg, #00d9ff, #3985ff);
+    color: #061324;
+}
+
+.secondary {
+    background: #253b5e;
+    color: white;
+}
+
+.danger {
+    background: #8d293d;
+    color: white;
+}
+
+.section-title {
+    margin: 35px 0 18px;
+    font-size: 23px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: linear-gradient(145deg, #192b47, #101a2d);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 19px;
+    transition: .3s;
+    box-shadow: 0 12px 25px #0003;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+    box-shadow: 0 15px 35px #00d9ff22;
+}
+
+.card .emoji {
+    font-size: 37px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.card p, .muted {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.panel {
+    background: #111d32;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+input, textarea {
+    width: 100%;
+    background: #091426;
+    border: 1px solid #344966;
+    border-radius: 10px;
+    color: white;
+    padding: 13px;
+    outline: none;
+    margin: 7px 0 13px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--cyan);
+}
+
+label {
+    font-size: 13px;
+    color: #c4d5ec;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.video-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.video-card video {
+    display: block;
+    width: 100%;
+    background: black;
+    max-height: 280px;
+}
+
+.video-info {
+    padding: 14px;
+}
+
+.video-info h3 {
+    margin: 0 0 12px;
+}
+
+.chat-box {
+    height: 330px;
+    overflow-y: auto;
+    background: #091426;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.message {
+    background: #1d3556;
+    border-radius: 12px 12px 3px 12px;
+    padding: 10px 13px;
+    margin: 8px 0;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+}
+
+.message small {
+    display: block;
+    color: #9bb9dc;
+    margin-bottom: 5px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-form input {
+    margin: 0;
+}
+
+.game-wrap {
+    background: #eaf5ff;
+    border-radius: 15px;
+    padding: 8px;
+}
+
+#gameCanvas {
+    width: 100%;
+    display: block;
+    touch-action: manipulation;
+}
+
+.game-stats {
+    color: #152b42;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.admin-only {
+    display: none;
+}
+
+.admin-only.show {
+    display: block;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .nav {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+}
+
+@media(max-width:400px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">ALPHA<span style="color:white"></span></div>
+
+        <nav>
+            <button class="active" data-page="home">خانه</button>
+            <button data-page="videos">ویدیوها</button>
+            <button data-page="game">بازی</button>
+            <button data-page="chat">چت</button>
+            <button data-page="admin" id="adminNav">ادمین</button>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+    <div class="hero">
+        <h1>WELCOME TO <span>ALPHA</span></h1>
+        <p>
+            به دنیای آلفا خوش آمدید.
+            بازی کنید، ویدیو ببینید و با دیگران گفتگو کنید.
+        </p>
+        <div>
+            <button class="primary" onclick="showPage('game')">شروع بازی</button>
+            <button class="secondary" onclick="showPage('videos')">تماشای ویدیو</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">بخش‌های آلفا</h2>
+
+    <div class="grid">
+        <div class="card" onclick="showPage('videos')">
+            <div class="emoji">🎬</div>
+            <h3>ویدیوها</h3>
+            <p>تماشای محتوای منتشرشده در آلفا</p>
+        </div>
+
+        <div class="card" onclick="showPage('game')">
+            <div class="emoji">🦖</div>
+            <h3>بازی ALPHA</h3>
+            <p>رکورد بزن و امتیازت را افزایش بده</p>
+        </div>
+
+        <div class="card" onclick="showPage('chat')">
+            <div class="emoji">💬</div>
+            <h3>چت</h3>
+            <p>ارسال پیام در محیط گفتگو</p>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="page" id="videos">
+    <h2 class="section-title">🎬 ویدیوهای آلفا</h2>
+    <p class="muted">ویدیوهای منتشرشده توسط مدیریت</p>
+    <div class="video-grid" id="videoList"></div>
+</section>
+
+<!-- GAME -->
+<section class="page" id="game">
+    <h2 class="section-title">🦖 ALPHA DINO</h2>
+    <div class="panel">
+        <div class="game-wrap">
+            <div class="game-stats">
+                <span>امتیاز: <b id="score">0</b></span>
+                <span>رکورد: <b id="best">0</b></span>
+            </div>
+            <canvas id="gameCanvas" width="800" height="270"></canvas>
+        </div>
+
+        <div style="text-align:center;margin-top:15px">
+            <button class="primary" id="startGame">شروع بازی</button>
+            <button class="secondary" id="jumpGame">پرش ⬆</button>
+        </div>
+        <p class="muted" id="gameMessage" style="text-align:center">
+            برای پرش از Space یا لمس صفحه استفاده کن.
+        </p>
+    </div>
+</section>
+
+<!-- CHAT -->
+<section class="page" id="chat">
+    <h2 class="section-title">💬 گفتگوی آلفا</h2>
+    <div class="panel">
+        <label>نام نمایشی شما</label>
+        <input id="chatName" maxlength="20" placeholder="نام خود را بنویس">
+
+        <div class="chat-box" id="chatMessages"></div>
+
+        <form class="chat-form" id="chatForm">
+            <input id="chatInput" maxlength="300" placeholder="پیام خود را بنویس..." required>
+            <button class="primary" type="submit">ارسال</button>
+        </form>
+
+        <p class="muted">
+            این چت آزمایشی است و پیام‌ها فقط در همین مرورگر ذخیره می‌شوند.
+        </p>
+    </div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+
+    <div id="adminLogin" class="panel">
+        <h2>🔐 ورود مدیریت</h2>
+        <p class="muted">برای ورود به پنل مدیریت رمز را وارد کن.</p>
+        <label>رمز عبور</label>
+        <input type="password" id="adminPassword" placeholder="رمز ادمین">
+        <button class="primary" onclick="loginAdmin()">ورود به پنل</button>
+        <p id="loginError" style="color:#ff7589"></p>
+        <p class="muted">
+            رمز نمایشی این نسخه: alpha123
+        </p>
+    </div>
+
+    <div id="adminPanel" class="admin-only">
+
+        <div class="panel">
+            <h2>⚙️ پنل مدیریت ALPHA</h2>
+            <p class="muted">مدیریت ویدیوها و محتوای سایت</p>
+            <button class="danger" onclick="logoutAdmin()">خروج از مدیریت</button>
+        </div>
+
+        <div class="panel">
+            <h3>➕ اضافه کردن ویدیو</h3>
+
+            <label>عنوان ویدیو</label>
+            <input id="videoTitle" maxlength="80" placeholder="مثلاً تریلر آلفا">
+
+            <label>لینک مستقیم ویدیو (MP4)</label>
+            <input id="videoUrl" type="url" placeholder="https://example.com/video.mp4">
+
+            <p class="muted">یا یک فایل ویدیویی از دستگاه انتخاب کن:</p>
+            <input id="videoFile" type="file" accept="video/*">
+
+            <button class="primary" onclick="addVideo()">انتشار ویدیو</button>
+            <p id="videoStatus" class="muted"></p>
+        </div>
+
+        <div class="panel">
+            <h3>📊 مدیریت محتوا</h3>
+            <p>تعداد ویدیوها: <b id="videoCount">0</b></p>
+            <p>تعداد پیام‌های چت: <b id="messageCount">0</b></p>
+            <button class="danger" onclick="clearChat()">پاک کردن پیام‌های چت</button>
+        </div>
+
+        <div class="panel">
+            <h3>🎥 ویدیوهای منتشرشده</h3>
+            <div id="adminVideoList"></div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    ALPHA PLATFORM © 2026 — All Rights Reserved
+</footer>
+
+<script>
+/* -------------------------
+   GENERAL NAVIGATION
+------------------------- */
+
+const pages = document.querySelectorAll(".page");
+const navButtons = document.querySelectorAll("nav button");
+
+function showPage(name) {
+    if(name === "admin" && !isAdmin) {
+        document.getElementById("adminLogin").style.display = "block";
+        document.getElementById("adminPanel").classList.remove("show");
+    }
+
+    pages.forEach(page => page.classList.remove("active"));
+    navButtons.forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById(name).classList.add("active");
+
+    const button = document.querySelector(
+        'nav button[data-page="' + name + '"]'
+    );
+
+    if(button) button.classList.add("active");
+
+    if(name === "videos") renderVideos();
+    if(name === "chat") renderChat();
+    if(name === "admin" && isAdmin) renderAdmin();
+}
+
+navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+/* -------------------------
+   ADMIN
+------------------------- */
+
+let isAdmin = false;
+
+function loginAdmin() {
+    const password = document.getElementById("adminPassword").value;
+
+    if(password === "alpha123") {
+        isAdmin = true;
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminPanel").classList.add("show");
+        document.getElementById("loginError").textContent = "";
+        renderAdmin();
+    } else {
+        document.getElementById("loginError").textContent =
+            "رمز عبور اشتباه است!";
+    }
+}
+
+function logoutAdmin() {
+    isAdmin = false;
+    document.getElementById("adminPanel").classList.remove("show");
+    document.getElementById("adminLogin").style.display = "block";
+    document.getElementById("adminPassword").value = "";
+    showPage("home");
+}
+
+/* -------------------------
+   VIDEO SYSTEM
+------------------------- */
+
+function loadVideos() {
+    try {
+        return JSON.parse(localStorage.getItem("alphaVideos")) || [];
+    } catch(e) {
+        return [];
+    }
+}
+
+function saveVideos(videos) {
+    try {
+        localStorage.setItem("alphaVideos", JSON.stringify(videos));
+        return true;
+    } catch(e) {
+        return false;
+    }
+}
+
+let videos = loadVideos();
+let temporaryVideos = [];
+
+function addVideo() {
+    if(!isAdmin) return;
+
+    const title = document.getElementById("videoTitle").value.trim();
+    const url = document.getElementById("videoUrl").value.trim();
+    const file = document.getElementById("videoFile").files[0];
+    const status = document.getElementById("videoStatus");
+
+    if(!title) {
+        status.textContent = "عنوان ویدیو را وارد کن.";
+        return;
+    }
+
+    if(file) {
+        if(!file.type.startsWith("video/")) {
+            status.textContent = "فایل انتخاب‌شده ویدیو نیست.";
+            return;
+        }
+
+        const localUrl = URL.createObjectURL(file);
+
+        temporaryVideos.push(localUrl);
+
+        videos.push({
+            id: Date.now() + Math.random(),
+            title: title,
+            url: localUrl,
+            temporary: true
+        });
+
+        status.textContent =
+            "ویدیو اضافه شد؛ فایل تا زمان باز بودن این صفحه در دسترس است.";
+
+    } else if(url) {
+        try {
+            const parsed = new URL(url);
+
+            if(!["http:", "https:"].includes(parsed.protocol)) {
+                throw new Error();
+            }
+        } catch(e) {
+            status.textContent = "لینک معتبر وارد کن.";
+            return;
+        }
+
+        const updated = [...videos, {
+            id: Date.now() + Math.random(),
+            title: title,
+            url: url,
+            temporary: false
+        }];
+
+        if(!saveVideos(updated)) {
+            status.textContent = "فضای ذخیره مرورگر کافی نیست.";
+            return;
+        }
+
+        videos = updated;
+        status.textContent = "ویدیو با موفقیت منتشر شد.";
+
+    } else {
+        status.textContent = "لینک یا فایل ویدیو را انتخاب کن.";
+        return;
+    }
+
+    document.getElementById("videoTitle").value = "";
+    document.getElementById("videoUrl").value = "";
+    document.getElementById("videoFile").value = "";
+
+    renderAdmin();
+}
+
+function deleteVideo(id) {
+    if(!isAdmin) return;
+
+    const video = videos.find(v => v.id === id);
+
+    if(video && video.temporary) {
+        URL.revokeObjectURL(video.url);
+        temporaryVideos = temporaryVideos.filter(url => url !== video.url);
+    }
+
+    videos = videos.filter(v => v.id !== id);
+
+    saveVideos(videos.filter(v => !v.temporary));
+
+    renderAdmin();
+    renderVideos();
+}
+
+function renderVideos() {
+    const list = document.getElementById("videoList");
+
+    if(videos.length === 0) {
+        list.innerHTML = '<p class="muted">هنوز ویدیویی منتشر نشده است.</p>';
+        return;
+    }
+
+    list.replaceChildren();
+
+    videos.forEach(video => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+
+        const player = document.createElement("video");
+        player.controls = true;
+        player.preload = "metadata";
+        player.src = video.url;
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+
+        const title = document.createElement("h3");
+        title.textContent = video.title;
+
+        info.appendChild(title);
+        card.append(player, info);
+        list.appendChild(card);
+    });
+}
+
+function renderAdmin() {
+    if(!isAdmin) return;
+
+    document.getElementById("videoCount").textContent = videos.length;
+    document.getElementById("messageCount").textContent = messages.length;
+
+    const list = document.getElementById("adminVideoList");
+    list.replaceChildren();
+
+    if(!videos.length) {
+        list.textContent = "هنوز ویدیویی ثبت نشده است.";
+    }
+
+    videos.forEach(video => {
+        const row = document.createElement("div");
+        row.style.cssText =
+            "display:flex;justify-content:space-between;align-items:center;" +
+            "gap:10px;padding:12px 0;border-bottom:1px solid #293c5b";
+
+        const title = document.createElement("span");
+        title.textContent = video.title;
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "حذف";
+        remove.addEventListener("click", () => deleteVideo(video.id));
+
+        row.append(title, remove);
+        list.appendChild(row);
+    });
+}
+
+/* -------------------------
+   CHAT SYSTEM
+------------------------- */
+
+function loadMessages() {
+    try {
+        return JSON.parse(localStorage.getItem("alphaMessages")) || [];
+    } catch(e) {
+        return [];
+    }
+}
+
+let messages = loadMessages();
+
+function renderChat() {
+    const box = document.getElementById("chatMessages");
+    box.replaceChildren();
+
+    messages.forEach(message => {
+        const item = document.createElement("div");
+        item.className = "message";
+
+        const name = document.createElement("small");
+        name.textContent = message.name;
+
+        const content = document.createElement("span");
+        content.textContent = message.text;
+
+        item.append(name, content);
+        box.appendChild(item);
+    });
+
+    box.scrollTop = box.scrollHeight;
+}
+
+document.getElementById("chatForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById("chatName");
+    const textInput = document.getElementById("chatInput");
+
+    const name = nameInput.value.trim() || "مهمان";
+    const text = textInput.value.trim();
+
+    if(!text) return;
+
+    messages.push({name, text, time: Date.now()});
+
+    if(messages.length > 200) messages.shift();
+
+    try {
+        localStorage.setItem("alphaMessages", JSON.stringify(messages));
+    } catch(e) {}
+
+    textInput.value = "";
+    renderChat();
+    renderAdmin();
+});
+
+function clearChat() {
+    if(!isAdmin) return;
+
+    if(!confirm("تمام پیام‌های چت پاک شوند؟")) return;
+
+    messages = [];
+    localStorage.removeItem("alphaMessages");
+
+    renderChat();
+    renderAdmin();
+}
+
+/* -------------------------
+   DINO GAME
+------------------------- */
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const W = 800;
+const H = 270;
+const ground = 220;
+
+let gameState = "ready";
+let score = 0;
+let best = 0;
+let speed = 6;
+let frame = 0;
+let obstacles = [];
+let animationId = 0;
+
+try {
+    best = Number(localStorage.getItem("alphaGameBest")) || 0;
+} catch(e) {}
+
+document.getElementById("best").textContent = best;
+
+const dino = {
+    x: 85,
+    y: ground - 48,
+    w: 45,
+    h: 48,
+    vy: 0,
+    jumping: false
+};
+
+function resetGame() {
+    score = 0;
+    speed = 6;
+    frame = 0;
+    obstacles = [];
+
+    dino.y = ground - dino.h;
+    dino.vy = 0;
+    dino.jumping = false;
+
+    document.getElementById("score").textContent = 0;
+}
+
+
+function startGame() {
+    if(gameState === "running") return;
+
+    resetGame();
+    gameState = "running";
+
+    document.getElementById("gameMessage").textContent =
+        "بپر و از موانع عبور کن!";
+
+    cancelAnimationFrame(animationId);
+    gameLoop();
+}
+
+function jumpGame() {
+    if(gameState === "ready") {
+        startGame();
+        return;
+    }
+
+    if(gameState !== "running") return;
+
+    if(!dino.jumping) {
+        dino.vy = -14;
+        dino.jumping = true;
+    }
+}
+
+function makeObstacle() {
+    const h = Math.random() > 0.5 ? 43 : 30;
+
+    obstacles.push({
+        x: W + 10,
+        w: 25,
+        h: h
+    });
+}
+
+function drawDino() {
+    const x = dino.x;
+    const y = dino.y;
+
+    ctx.fillStyle = "#183b32";
+    ctx.fillRect(x + 7, y + 18, 30, 25);
+    ctx.fillRect(x + 18, y, 28, 27);
+    ctx.fillRect(x + 36, y + 12, 14, 12);
+    ctx.fillRect(x, y + 24, 14, 8);
+
+    ctx.fillStyle = "white";
+    ctx.fillRect(x + 38, y + 5, 5, 5);
+
+    ctx.fillStyle = "#183b32";
+
+    const leg = Math.floor(frame / 7) % 2;
+
+    ctx.fillRect(x + 12, y + 40, 8,
+        dino.jumping ? 9 : (leg ? 9 : 5));
+
+    ctx.fillRect(x + 29, y + 40, 8,
+        dino.jumping ? 9 : (leg ? 5 : 9));
+}
+
+function drawGame() {
+    ctx.fillStyle = "#eaf5ff";
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = "#ffd66b";
+    ctx.beginPath();
+    ctx.arc(700, 45, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#60798d";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, ground);
+    ctx.lineTo(W, ground);
+    ctx.stroke();
+
+    ctx.strokeStyle = "#b4c8d8";
+
+    for(let i = 0; i < 10; i++) {
+        const x = ((i * 100 - frame * speed) % 900 + 900) % 900;
+
+        ctx.beginPath();
+        ctx.moveTo(x, ground + 12);
+        ctx.lineTo(x + 20, ground + 12);
+        ctx.stroke();
+    }
+
+    obstacles.forEach(o => {
+        ctx.fillStyle = "#287b56";
+        ctx.fillRect(o.x, ground - o.h, o.w, o.h);
+        ctx.fillRect(o.x - 7, ground - o.h + 12, 9, 7);
+        ctx.fillRect(o.x + o.w - 2, ground - o.h + 23, 9, 7);
+    });
+
+    drawDino();
+
+    if(gameState !== "running") {
+        ctx.fillStyle = "#183b32";
+        ctx.textAlign = "center";
+        ctx.font = "bold 28px Arial";
+
+        ctx.fillText(
+            gameState === "over" ? "GAME OVER" : "ALPHA DINO",
+            W / 2,
+            120
+        );
+    }
+}
+
+function updateGame() {
+    if(gameState !== "running") return;
+
+    frame++;
+
+    dino.vy += 0.7;
+    dino.y += dino.vy;
+
+    if(dino.y >= ground - dino.h) {
+        dino.y = ground - dino.h;
+        dino.vy = 0;
+        dino.jumping = false;
+    }
+
+    if(frame % Math.max(43, Math.floor(100 - speed * 4)) === 0) {
+        makeObstacle();
+    }
+
+    obstacles.forEach(o => {
+        o.x -= speed;
+
+        const hit =
+            dino.x + 8 < o.x + o.w &&
+            dino.x + dino.w - 5 > o.x &&
+            dino.y + dino.h - 4 > ground - o.h;
+
+        if(hit) endGame();
+    });
+
+    obstacles = obstacles.filter(o => o.x + o.w > 0);
+
+    if(frame % 6 === 0) {
+        score++;
+        document.getElementById("score").textContent = score;
+    }
+
+    speed = Math.min(13, 6 + score / 180);
+}
+
+function endGame() {
+    if(gameState !== "running") return;
+
+    gameState = "over";
+
+    if(score > best) {
+        best = score;
+
+        document.getElementById("best").textContent = best;
+
+        try {
+            localStorage.setItem("alphaGameBest", best);
+        } catch(e) {}
+    }
+
+    document.getElementById("gameMessage").textContent =
+        "بازی تمام شد! برای تلاش دوباره شروع را بزن.";
+}
+
+function gameLoop() {
+    updateGame();
+    drawGame();
+
+    if(gameState === "running") {
+        animationId = requestAnimationFrame(gameLoop);
+    }
+}
+
+document.getElementById("startGame").addEventListener("click", startGame);
+document.getElementById("jumpGame").addEventListener("click", jumpGame);
+
+canvas.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    jumpGame();
+});
+
+document.addEventListener("keydown", e => {
+    if(e.code === "Space" || e.code === "ArrowUp") {
+        if(document.getElementById("game").classList.contains("active")) {
+            e.preventDefault();
+            if(!e.repeat) jumpGame();
+        }
+    }
+});
+
+resetGame();
+drawGame();
+renderVideos();
+renderChat();
+</script>
+</body>
+</html>
+
+
